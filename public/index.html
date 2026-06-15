@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سَنَد — منصة الدعم الإنساني</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .features-section { padding: 70px 20px; background: var(--white); }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; max-width: 1100px; margin: 0 auto; }
+    .feature-card { padding: 32px 24px; border-radius: var(--radius); border: 1px solid var(--gray-200); transition: var(--transition); text-align: center; }
+    .feature-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .feature-icon { width: 70px; height: 70px; background: var(--accent-xlight); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.8rem; color: var(--primary); }
+    .feature-card h3 { margin-bottom: 10px; font-size: 1.1rem; color: var(--gray-900); }
+    .feature-card p { font-size: 0.92rem; color: var(--gray-600); line-height: 1.8; }
+    .cta-section { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); padding: 70px 20px; text-align: center; color: white; }
+    .cta-section h2 { color: white; font-size: 2rem; margin-bottom: 16px; }
+    .cta-section p { color: rgba(255,255,255,0.85); font-size: 1.05rem; margin-bottom: 36px; }
+    .cta-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 800px; margin: 0 auto; }
+    .cta-card { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: var(--radius-lg); padding: 32px 24px; transition: var(--transition); text-decoration: none; color: white; }
+    .cta-card:hover { background: rgba(255,255,255,0.2); transform: translateY(-4px); color: white; }
+    .cta-card i { font-size: 2.5rem; margin-bottom: 16px; display: block; color: var(--accent); }
+    .cta-card h3 { font-size: 1.2rem; margin-bottom: 8px; color: white; }
+    .cta-card p { font-size: 0.88rem; color: rgba(255,255,255,0.8); }
+    .testimonial-section { padding: 70px 20px; background: var(--gray-50); }
+    .trust-section { padding: 50px 20px; background: var(--white); }
+    .trust-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; max-width: 900px; margin: 0 auto; }
+    .trust-item { text-align: center; }
+    .trust-item i { font-size: 2.5rem; color: var(--primary); margin-bottom: 10px; display: block; }
+    .trust-item strong { display: block; font-size: 0.95rem; color: var(--gray-800); }
+    .trust-item small { color: var(--gray-500); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="/" class="navbar-brand">
+      <span class="brand-icon">🤝</span>
+      <span>سَنَد</span>
+    </a>
+    <div class="navbar-links" id="navbar-links">
+      <a href="/" class="nav-link active">الرئيسية</a>
+      <a href="/login.html" class="nav-link nav-login">تسجيل الدخول</a>
+      <a href="/register.html" class="btn btn-primary nav-login" style="padding:8px 20px">إنشاء حساب</a>
+      <div class="nav-user-area" style="display:none;align-items:center;gap:10px">
+        <span style="font-weight:600;color:var(--gray-700)">مرحباً، <span class="nav-user-name"></span></span>
+        <a href="#" id="go-dashboard" class="btn btn-primary" style="padding:8px 20px">لوحة التحكم</a>
+      </div>
+    </div>
+    <button class="hamburger" onclick="document.getElementById('navbar-links').classList.toggle('mobile-open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1>سَنَد — يد تمتد لكل محتاج</h1>
+    <p>منصة إنسانية تربط الأسر المحتاجة بالمتبرعين والجمعيات الخيرية، بشفافية وأمان وكرامة</p>
+    <div class="hero-btns">
+      <a href="/register.html?role=family" class="btn btn-hero-primary">
+        <i class="fas fa-hand-holding-heart"></i> أحتاج مساعدة
+      </a>
+      <a href="/register.html?role=donor" class="btn btn-hero-secondary">
+        <i class="fas fa-heart"></i> أريد التبرع
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Live Stats -->
+<section class="stats-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>أثر حقيقي على أرض الواقع</h2>
+      <p>أرقام حية تعكس جهودنا المشتركة</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">👨‍👩‍👧</div>
+        <div class="stat-number" id="stat-families">—</div>
+        <div class="stat-label">أسرة مسجلة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💚</div>
+        <div class="stat-number" id="stat-donors">—</div>
+        <div class="stat-label">متبرع ومانح</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-number" id="stat-completed">—</div>
+        <div class="stat-label">حالة مكتملة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <div class="stat-number" id="stat-approved">—</div>
+        <div class="stat-label">حالة معتمدة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="how-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>كيف تعمل المنصة؟</h2>
+      <p>عملية شفافة وآمنة لضمان وصول المساعدة لمستحقيها</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">١</div>
+        <h3>تسجيل الأسرة</h3>
+        <p>تقوم الأسرة المحتاجة بإنشاء حساب وتعبئة نموذج طلب مساعدة مفصّل مع رفع مستندات الإثبات</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">٢</div>
+        <h3>مراجعة الإدارة</h3>
+        <p>تراجع إدارة المنصة كل طلب بعناية وتتحقق من المستندات وتحسب نقاط الأولوية بشكل عادل</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">٣</div>
+        <h3>نشر الحالة</h3>
+        <p>بعد الاعتماد، تُنشر الحالة للمتبرعين بشكل مجهول يحمي خصوصية الأسرة</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">٤</div>
+        <h3>المساعدة والمتابعة</h3>
+        <p>يتعهد المتبرع بالمساعدة وتتابع الإدارة التنفيذ حتى تصل المساعدة لأصحابها</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>لماذا سَنَد؟</h2>
+      <p>نظام متكامل للعطاء المسؤول</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>التحقق والشفافية</h3>
+        <p>نتحقق من كل حالة يدوياً قبل نشرها. مستنداتك بأمان ولا تُشارك مع أي طرف</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-star"></i></div>
+        <h3>نظام الأولويات</h3>
+        <p>حساب آلي عادل لنقاط الأولوية يضمن وصول المساعدة للأشد احتياجاً أولاً</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-lock"></i></div>
+        <h3>خصوصية الأسرة</h3>
+        <p>المتبرع يرى ملخص الحالة فقط. بيانات الأسرة محمية وتواصلهم يتم عبر الإدارة</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>تتبع المساعدات</h3>
+        <p>تابع مسيرة تبرعك من التعهد حتى الوصول. شفافية كاملة لكل الأطراف</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+        <h3>يعمل على الجوال</h3>
+        <p>منصة متجاوبة بالكامل تعمل بسلاسة على جميع الأجهزة</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-hands-helping"></i></div>
+        <h3>أنواع متعددة</h3>
+        <p>غذائية، مالية، طبية، تعليمية، إيجار — نوفر حلولاً لكل نوع من أنواع الاحتياج</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>انضم إلى مجتمع العطاء اليوم</h2>
+    <p>سواء كنت تحتاج المساعدة أو تريد تقديمها، سَنَد هو جسرك للخير</p>
+    <div class="cta-cards">
+      <a href="/register.html?role=family" class="cta-card">
+        <i class="fas fa-home"></i>
+        <h3>أنا بحاجة للمساعدة</h3>
+        <p>سجّل حسابك وقدّم طلبك الآن. مراجعة سريعة وخصوصية تامة</p>
+      </a>
+      <a href="/register.html?role=donor" class="cta-card">
+        <i class="fas fa-heart"></i>
+        <h3>أريد أن أساعد</h3>
+        <p>تصفح الحالات المعتمدة وتبرع مباشرة لأسرة تحتاج دعمك</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Trust -->
+<section class="trust-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>التزاماتنا</h2>
+    </div>
+    <div class="trust-items">
+      <div class="trust-item">
+        <i class="fas fa-user-shield"></i>
+        <strong>حماية البيانات</strong>
+        <small>بيانات الأسر محمية ومشفرة</small>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-check-double"></i>
+        <strong>تحقق مزدوج</strong>
+        <small>مراجعة يدوية وتلقائية لكل حالة</small>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-ban"></i>
+        <strong>منع التكرار</strong>
+        <small>نمنع تسجيل نفس الحالة مرتين</small>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-eye-slash"></i>
+        <strong>هوية مجهولة</strong>
+        <small>المتبرع لا يعرف هوية الأسرة</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand-name">🤝 سَنَد</div>
+      <p>منصة إنسانية تربط الأسر المحتاجة بالمتبرعين والجمعيات الخيرية بشفافية وأمان</p>
+    </div>
+    <div class="footer-links">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="/login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a></li>
+        <li><a href="/register.html"><i class="fas fa-user-plus"></i> إنشاء حساب</a></li>
+        <li><a href="/register.html?role=family"><i class="fas fa-home"></i> طلب مساعدة</a></li>
+        <li><a href="/register.html?role=donor"><i class="fas fa-heart"></i> التبرع</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>تواصل معنا</h4>
+      <p><i class="fas fa-envelope"></i> admin@sanad.com</p>
+      <p style="margin-top:12px;font-size:0.85rem">مصمم بـ ❤️ لخدمة المجتمع</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 منصة سَنَد — جميع الحقوق محفوظة | بيانات الأدمن: admin@sanad.com / admin123</p>
+  </div>
+</footer>
+
+<script src="/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  // Load stats
+  try {
+    const res = await fetch('/api/public/stats');
+    const data = await res.json();
+    if (data.success) {
+      const animate = (el, target) => {
+        let current = 0;
+        const step = Math.ceil(target / 30);
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = current.toLocaleString('ar');
+          if (current >= target) clearInterval(timer);
+        }, 40);
+      };
+      animate(document.getElementById('stat-families'), data.stats.families);
+      animate(document.getElementById('stat-donors'), data.stats.donors);
+      animate(document.getElementById('stat-completed'), data.stats.completed);
+      animate(document.getElementById('stat-approved'), data.stats.approved);
+    }
+  } catch (e) {}
+
+  // Dashboard link
+  const user = getUser();
+  if (user) {
+    const rolePages = { admin: '/admin-dashboard.html', donor: '/donor-dashboard.html', family: '/family-dashboard.html' };
+    const dashBtn = document.getElementById('go-dashboard');
+    if (dashBtn) dashBtn.href = rolePages[user.role] || '/';
+  }
+
+  // Pre-fill role from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  // handled in register page
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المتبرع — سَنَد</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .cases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  </style>
+</head>
+<body>
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span>🤝</span> سَنَد
+    </div>
+    <nav class="sidebar-nav">
+      <button class="sidebar-link active" id="nav-browse">
+        <i class="fas fa-search"></i> تصفح الحالات
+      </button>
+      <button class="sidebar-link" id="nav-donations">
+        <i class="fas fa-handshake"></i> تبرعاتي
+      </button>
+      <div class="sidebar-divider"></div>
+      <button class="sidebar-link" id="nav-notifications" style="position:relative">
+        <i class="fas fa-bell"></i> الإشعارات
+        <span class="notification-badge notif-badge" style="display:none;position:absolute;left:16px;top:50%;transform:translateY(-50%)"></span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-link" id="nav-logout" style="color:rgba(255,255,255,0.6)">
+        <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+      <div>
+        <h2 style="font-size:1.1rem;color:var(--gray-800)">لوحة تحكم المتبرع</h2>
+        <p style="font-size:0.82rem;color:var(--gray-500)" id="user-type"></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:0.9rem;color:var(--gray-600)">مرحباً، <strong id="user-name">...</strong></span>
+        <div style="width:38px;height:38px;background:var(--accent-xlight);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary)">
+          <i class="fas fa-heart"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-content">
+
+      <!-- SECTION: Browse Cases -->
+      <div class="dash-section" id="section-browse">
+        <div class="page-header">
+          <h1><i class="fas fa-search text-primary"></i> الحالات المعتمدة</h1>
+          <p>تصفح الحالات وقدّم مساعدتك للأسر المحتاجة</p>
+        </div>
+
+        <div class="stats-cards">
+          <div class="stat-mini">
+            <div class="stat-mini-icon purple"><i class="fas fa-heart"></i></div>
+            <div class="stat-mini-info">
+              <div class="stat-mini-number" id="stat-total">—</div>
+              <div class="stat-mini-label">إجمالي تبرعاتي</div>
+            </div>
+          </div>
+          <div class="stat-mini">
+            <div class="stat-mini-icon blue"><i class="fas fa-handshake"></i></div>
+            <div class="stat-mini-info">
+              <div class="stat-mini-number" id="stat-pledged">—</div>
+              <div class="stat-mini-label">تعهدات نشطة</div>
+            </div>
+          </div>
+          <div class="stat-mini">
+            <div class="stat-mini-icon orange"><i class="fas fa-spinner"></i></div>
+            <div class="stat-mini-info">
+              <div class="stat-mini-number" id="stat-in-progress">—</div>
+              <div class="stat-mini-label">جارٍ التنفيذ</div>
+            </div>
+          </div>
+          <div class="stat-mini">
+            <div class="stat-mini-icon green"><i class="fas fa-check-double"></i></div>
+            <div class="stat-mini-info">
+              <div class="stat-mini-number" id="stat-completed">—</div>
+              <div class="stat-mini-label">مكتمل</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar">
+          <div class="filter-group">
+            <label>نوع المساعدة</label>
+            <select id="filter-help-type">
+              <option value="">الكل</option>
+              <option value="food">غذائية</option>
+              <option value="financial">مالية</option>
+              <option value="medical">طبية</option>
+              <option value="educational">تعليمية</option>
+              <option value="rent">إيجار</option>
+              <option value="other">أخرى</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>المدينة</label>
+            <input type="text" id="filter-city" placeholder="عمان، إربد...">
+          </div>
+          <div class="filter-group">
+            <label>الأولوية (الحد الأدنى)</label>
+            <select id="filter-priority">
+              <option value="">الكل</option>
+              <option value="70">عالية (+70)</option>
+              <option value="50">متوسطة (+50)</option>
+              <option value="30">منخفضة (+30)</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-end">
+            <button class="btn btn-primary" id="filter-btn"><i class="fas fa-filter"></i> تطبيق</button>
+            <button class="btn btn-secondary" id="reset-filters"><i class="fas fa-undo"></i> إعادة</button>
+          </div>
+        </div>
+
+        <div class="cases-grid" id="cases-grid">
+          <div class="loading-state" style="grid-column:1/-1"><div class="spinner"></div><p>جارٍ تحميل الحالات...</p></div>
+        </div>
+
+        <div id="pagination-container" class="pagination" style="margin-top:24px"></div>
+      </div>
+
+      <!-- SECTION: My Donations -->
+      <div class="dash-section" id="section-donations" style="display:none">
+        <div class="page-header">
+          <h1><i class="fas fa-handshake text-primary"></i> سجل تبرعاتي</h1>
+          <p>جميع التعهدات والتبرعات التي قدّمتها</p>
+        </div>
+        <div id="donations-list">
+          <div class="loading-state"><div class="spinner"></div></div>
+        </div>
+      </div>
+
+      <!-- SECTION: Notifications -->
+      <div class="dash-section" id="section-notifications" style="display:none">
+        <div class="page-header">
+          <h1><i class="fas fa-bell text-primary"></i> الإشعارات</h1>
+        </div>
+        <div class="card">
+          <div id="notifications-list" class="card-body" style="padding:0">
+            <div class="loading-state"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Case Detail Modal -->
+<div class="modal-overlay" id="case-detail-modal">
+  <div class="modal" style="max-width:650px">
+    <div class="modal-header">
+      <h3><i class="fas fa-info-circle text-primary"></i> تفاصيل الحالة</h3>
+      <button class="modal-close" onclick="closeModal('case-detail-modal')">✕</button>
+    </div>
+    <div class="modal-body" id="case-detail-body">
+      <div class="loading-state"><div class="spinner"></div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('case-detail-modal')">إغلاق</button>
+      <button class="btn btn-primary" id="modal-pledge-btn">
+        <i class="fas fa-heart"></i> أريد المساعدة
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="alert-container" style="position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:9999;width:min(90%,450px)"></div>
+
+<script src="/js/app.js"></script>
+<script src="/js/donor.js"></script>
+</body>
+</html>

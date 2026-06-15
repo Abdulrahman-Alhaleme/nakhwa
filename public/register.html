@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب — سَنَد</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .auth-card { max-width: 560px; }
+    .role-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .role-option { border: 2px solid var(--gray-200); border-radius: var(--radius); padding: 16px; text-align: center; cursor: pointer; transition: var(--transition); }
+    .role-option:hover { border-color: var(--primary); background: var(--accent-xlight); }
+    .role-option.selected { border-color: var(--primary); background: var(--accent-xlight); }
+    .role-option input { display: none; }
+    .role-option i { font-size: 2rem; color: var(--primary); margin-bottom: 8px; display: block; }
+    .role-option strong { display: block; font-size: 1rem; color: var(--gray-800); margin-bottom: 4px; }
+    .role-option small { color: var(--gray-500); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon">🤝</div>
+      <h1>سَنَد</h1>
+      <p>إنشاء حساب جديد</p>
+    </div>
+
+    <div id="register-alert"></div>
+
+    <form id="register-form">
+      <!-- نوع الحساب -->
+      <div class="form-group">
+        <label class="form-label">نوع الحساب <span class="required">*</span></label>
+        <div class="role-selector">
+          <label class="role-option" id="role-family-opt">
+            <input type="radio" name="role_select" value="family" id="role-family">
+            <i class="fas fa-home"></i>
+            <strong>أسرة محتاجة</strong>
+            <small>أريد طلب مساعدة</small>
+          </label>
+          <label class="role-option" id="role-donor-opt">
+            <input type="radio" name="role_select" value="donor" id="role-donor">
+            <i class="fas fa-heart"></i>
+            <strong>متبرع / جمعية</strong>
+            <small>أريد تقديم المساعدة</small>
+          </label>
+        </div>
+        <input type="hidden" id="role" name="role" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="name">
+          الاسم الكامل <span class="required">*</span>
+        </label>
+        <input type="text" id="name" class="form-control" placeholder="الاسم الكامل" required autocomplete="name">
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group">
+          <label class="form-label" for="phone">
+            رقم الهاتف <span class="required">*</span>
+          </label>
+          <input type="tel" id="phone" class="form-control" placeholder="07xxxxxxxx" required autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="city">المدينة</label>
+          <input type="text" id="city" class="form-control" placeholder="عمان، إربد...">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">
+          البريد الإلكتروني (اختياري)
+        </label>
+        <input type="email" id="email" class="form-control" placeholder="email@example.com" autocomplete="email">
+      </div>
+
+      <!-- نوع المتبرع -->
+      <div id="donor-type-group" style="display:none">
+        <div class="form-group">
+          <label class="form-label" for="donor_type">
+            نوع المتبرع <span class="required">*</span>
+          </label>
+          <select id="donor_type" class="form-control">
+            <option value="">— اختر —</option>
+            <option value="individual">فرد متبرع</option>
+            <option value="charity">جمعية خيرية</option>
+          </select>
+        </div>
+        <div id="license-group" style="display:none">
+          <div class="form-group">
+            <label class="form-label" for="license_number">
+              رقم ترخيص الجمعية <span class="required">*</span>
+            </label>
+            <input type="text" id="license_number" class="form-control" placeholder="CH-2024-XXX">
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group">
+          <label class="form-label" for="password">
+            كلمة المرور <span class="required">*</span>
+          </label>
+          <div style="position:relative">
+            <input type="password" id="password" class="form-control" placeholder="6 أحرف على الأقل" required style="padding-left:44px">
+            <button type="button" onclick="togglePassword('password','eye1')" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--gray-500)">
+              <i class="fas fa-eye" id="eye1"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="confirm_password">
+            تأكيد كلمة المرور <span class="required">*</span>
+          </label>
+          <div style="position:relative">
+            <input type="password" id="confirm_password" class="form-control" placeholder="أعد إدخال كلمة المرور" required style="padding-left:44px">
+            <button type="button" onclick="togglePassword('confirm_password','eye2')" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--gray-500)">
+              <i class="fas fa-eye" id="eye2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-check" style="margin-bottom:16px">
+        <input type="checkbox" id="terms" class="form-check-input" required>
+        <label class="form-check-label" for="terms">
+          أوافق على <a href="#" style="color:var(--primary)">شروط الاستخدام</a> و<a href="#" style="color:var(--primary)">سياسة الخصوصية</a>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        <i class="fas fa-user-plus"></i> إنشاء الحساب
+      </button>
+    </form>
+
+    <p style="text-align:center;margin-top:16px;font-size:0.9rem;color:var(--gray-600)">
+      لديك حساب بالفعل؟
+      <a href="/login.html" style="color:var(--primary);font-weight:600">تسجيل الدخول</a>
+    </p>
+    <p style="text-align:center;margin-top:8px">
+      <a href="/" style="font-size:0.85rem;color:var(--gray-500)"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
+    </p>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+function togglePassword(fieldId, eyeId) {
+  const f = document.getElementById(fieldId);
+  const e = document.getElementById(eyeId);
+  f.type = f.type === 'password' ? 'text' : 'password';
+  e.className = f.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Pre-select role from URL
+  const params = new URLSearchParams(window.location.search);
+  const preRole = params.get('role');
+  if (preRole === 'family') selectRole('family');
+  else if (preRole === 'donor') selectRole('donor');
+
+  // Role selector click
+  document.querySelectorAll('.role-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const radio = opt.querySelector('input[type=radio]');
+      if (radio) selectRole(radio.value);
+    });
+  });
+});
+
+function selectRole(role) {
+  document.getElementById('role').value = role;
+  document.querySelectorAll('.role-option').forEach(o => o.classList.remove('selected'));
+  document.getElementById(`role-${role}-opt`)?.classList.add('selected');
+  document.getElementById(`role-${role}`)?.click();
+
+  const donorGroup = document.getElementById('donor-type-group');
+  if (donorGroup) donorGroup.style.display = role === 'donor' ? 'block' : 'none';
+}
+</script>
+</body>
+</html>
